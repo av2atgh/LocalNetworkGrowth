@@ -56,7 +56,7 @@ holds the bibliography.
 
 ## Building
 
-Print edition (5×8 in trim, 301 pages):
+Print edition (5×8 in trim, 305 pages):
 
 ```sh
 latexmk -pdf main.tex     # -> main.pdf
@@ -101,7 +101,7 @@ root, even when the same defect exists in a snapshot.
 | First | [`paperback_edition_1/`](paperback_edition_1/) | 84 pages |
 | Second | [`paperback_edition_2/`](paperback_edition_2/) | 141 pages |
 | Third | [`paperback_edition_3/`](paperback_edition_3/) | frozen 2026-08-05 |
-| Fourth (in progress) | repo root | 301 pages |
+| Fourth (in progress) | repo root | 305 pages |
 
 Each directory is self-contained: `latexmk -pdf main.tex` inside it typesets
 that edition without reaching outside. The root `.tex` files are the live

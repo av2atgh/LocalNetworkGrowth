@@ -1,7 +1,7 @@
 \documentclass[10pt]{book}
 
 \usepackage[paperwidth=5in,paperheight=8in,includehead,
-            inner=0.55in,outer=0.4in,top=0.56in,bottom=0.64in]{geometry}
+            inner=0.72in,outer=0.33in,top=0.56in,bottom=0.64in]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{graphicx}
@@ -9,6 +9,8 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+% KDP gutter: let TeX stretch interword space rather than push a line into the margin
+\setlength{\emergencystretch}{2em}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,bending,shapes.geometric}
@@ -85,7 +87,7 @@
 
 \begin{document}
 
-\title{Local network growth:\\How simple rules drive network complexity}
+\title{Local network growth:\\How simple rules drive\\network complexity}
 
 \author{Alexei Vazquez}
 \maketitle
