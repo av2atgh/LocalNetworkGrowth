@@ -1,0 +1,47 @@
+
+== A_PHG_leavers  n=17 label1=6 density=0.57
+  groom_fiedler: acc=0.941, ari=0.765, p=0.0006, sweep_best_acc=0.941
+  kin_fiedler: acc=0.765, ari=0.23, p=0.0993
+  groom_within_share: obs=0.793, null_mean=0.515, p=0.00025
+  groom_vote_auc: auc=0.985, null_mean=0.417, p=0.00045, n=17
+  kin_within_share: obs=0.798, null_mean=0.515, p=0.0222
+  kin_vote_auc: auc=0.75, null_mean=0.416, p=0.0808, n=14
+  rank_auc: auc=0.439, p_two=0.736
+  age_auc: auc=0.394, p_two=0.527
+  dyadic groom: beta=+0.65 qap p=0.001
+  dyadic r: beta=+0.40 qap p=0.050
+  dyadic rankdiff: beta=+0.17 qap p=0.356
+  dyadic agediff: beta=+0.29 qap p=0.197
+  groom-vs-kin vote corr 0.56
+
+== B_ENK_to_YNT_D2  n=15 label1=5 density=0.44
+  groom_fiedler: acc=1, ari=1, p=0.00035, sweep_best_acc=1
+  kin_fiedler: acc=0.667, ari=0.0455, p=0.243
+  groom_within_share: obs=0.911, null_mean=0.524, p=0.00055
+  groom_vote_auc: auc=1, null_mean=0.396, p=0.0012, n=15
+  kin_within_share: obs=1, null_mean=0.522, p=0.0011
+  kin_vote_auc: auc=1, null_mean=0.383, p=0.0023, n=13
+  rank_auc: auc=0.56, p_two=0.772
+  age_auc: auc=0.48, p_two=0.953
+  natal_PHG_auc: auc=0.95, p_two=0.00215
+  dyadic groom: beta=+1.58 qap p=0.000
+  dyadic r: beta=+5.40 qap p=0.000
+  dyadic rankdiff: beta=+0.78 qap p=0.018
+  dyadic agediff: beta=+0.46 qap p=0.110
+  groom-vs-kin vote corr 0.98
+
+== B_ENK_to_YNT_D1  n=11 label1=2 density=0.58
+  groom_fiedler: acc=0.909, ari=0.62, p=0.0569, sweep_best_acc=1
+  kin_fiedler: acc=0.545, ari=-0.0841, p=1
+  groom_within_share: obs=0.99, null_mean=0.675, p=0.0183
+  groom_vote_auc: auc=1, null_mean=0.289, p=0.0175, n=11
+  kin_within_share: obs=1, null_mean=0.674, p=0.0182
+  kin_vote_auc: auc=nan, null_mean=nan, p=5e-05, n=9
+  rank_auc: auc=0.667, p_two=0.582
+  age_auc: auc=0.333, p_two=0.573
+  natal_PHG_auc: auc=0.944, p_two=0.0566
+  dyadic groom: beta=+3.54 qap p=0.016
+  dyadic r: beta=+4.83 qap p=0.010
+  dyadic rankdiff: beta=+0.75 qap p=0.239
+  dyadic agediff: beta=+0.14 qap p=0.812
+  groom-vs-kin vote corr nan

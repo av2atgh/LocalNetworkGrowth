@@ -1,0 +1,6 @@
+A misplaced: [('bf', 0)]
+  non-kin pairs: 121, same-side among them 58; groom within-share obs=0.691 null=0.514 p=0.0474
+  kin pairs (r>=.125) across the line: 3  same side: 20
+B_D2 misplaced: []
+  non-kin pairs: 86, same-side among them 36; groom within-share obs=0.876 null=0.523 p=0.0008
+  kin pairs (r>=.125) across the line: 0  same side: 26

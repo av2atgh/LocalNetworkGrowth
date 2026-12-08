@@ -156,3 +156,47 @@ Outputs: `results/ngogo_space_resid_2011_2014.json` (full learned layer) and `re
 - **Verdict.** At equal spatial overlap the network gives no extra weight to future groupmates (grooming CI includes 0; full layer leans negative). In 2011–14 the network predicts the fission because it tracks space. The fission is therefore spatial/residential, not trait-based (sex, age at chance) and not network-beyond-space.
 - The residual-vote statistic (first version, kept in the json) is ill-posed: space separates the groups, so regressing w on space removes the group contrast. Use the matched test.
 - Open: whether social separation preceded spatial separation (the network signal goes back to 2007–08; GPS starts in 2011). This needs the raw 2008–10 GPS, available on request.
+
+## Laikipia olive baboons (added 2026-12-08)
+
+Source: Feder, Strum & Silk, *PLOS ONE* 20(10):e0333541 (2025). Data and code: Zenodo 10.5281/zenodo.15398005 (GitHub jacobafeder/Laikipia_Baboon_Fission v1.1), in `data/laikipia/` (untrusted, read-only).
+Study period Nov 2013 – Dec 2017, split into Stable / Dispersal 1 / Dispersal 2 / Fission.
+Grooming is per dyad and period (minutes / observation effort). FF and FM dyads only; there are no MM dyads and no space or ranging data.
+Kinship: pedigree r per dyad plus a kin category. Rank: mean dominance rank. Dates of birth are available (tr has none; imputed with the mean).
+
+**Design: two splits.**
+- **A.** 6 of 17 PHG females leave PHG, first for ENK (Dispersal 1–2). The pre-split network is the Stable-period grooming among the 17 PHG females.
+- **B.** In the Fission period ENK splits. The PHG immigrants (except ux) found YNT. The pre-split network is Dispersal 2 grooming among the 15 ENK females; ky has no FF rows. Dispersal 1 is used as a robustness window (n = 11, 2 founders).
+- Both splits are far below r_κ (n = 15–17), so only dyadic and fission-line tests apply. Block detection does not.
+
+Scripts: `scripts/laikipia_fission.py`, `scripts/laikipia_nonkin.py`. Results: `results/laikipia_fission.{json,txt}`, `results/laikipia_nonkin.txt`.
+Permutation nulls use 20,000 label shuffles. Dyadic logit: same destination ~ log grooming + r + |rank diff| + |age diff|, standardised, with a QAP p per term (that matrix node-permuted, the others fixed).
+
+| | Split A (PHG, n=17, 6 leave) | Split B (ENK D2, n=15, 5 found YNT) |
+|---|---|---|
+| Grooming Fiedler cut | acc 0.94 (1 error: bf), ARI 0.77, p<0.001 | acc 1.00, p<0.001 |
+| Grooming within-share (null 0.52) | 0.79, p<0.001 | 0.91, p<0.001 |
+| Grooming LOO vote AUC | 0.99, p<0.001 | 1.00, p=0.001 |
+| Kin (r) Fiedler cut | 0.76, p=0.10 | 0.67, p=0.24 |
+| Kin within-share | 0.80, p=0.02 | **1.00**, p=0.001 |
+| Kin vote AUC | 0.75, p=0.08 | 1.00, p=0.002 |
+| Rank AUC / age AUC | 0.44 / 0.39 (ns) | 0.56 / 0.48 (ns) |
+| Natal group (PHG) AUC | – | 0.95, p=0.002 |
+| Dyadic: grooming β (QAP p) | +0.65 (0.001) | +1.58 (<0.001) |
+| Dyadic: r β (QAP p) | +0.40 (0.05) | +5.40 (<0.001) |
+| Grooming within-share, non-kin pairs only (r<0.125) | 0.69 vs 0.51, p=0.047 | 0.88 vs 0.52, p<0.001 |
+
+**Reading (neutral).**
+- **Split A** is the informative case. The pre-split grooming network places 16 of 17 females on the right side of the line.
+  - Kinship is also assortative (only 3 kin pairs straddle the line), but on its own it does not cut the group: Fiedler p = 0.10, vote p = 0.08.
+  - Grooming predicts co-destination beyond r, rank and age (QAP p = 0.001), and the signal persists among non-kin pairs (p = 0.05).
+  - Rank and age play no role.
+  - So in a small matrilineal primate group, the fission line follows the grooming network more closely than the pedigree. Kinship is part of the network, not a substitute for it.
+  - No space data, so the Ngogo confound (ties track ranging) cannot be checked here. In baboons, subgroup ranging within a group is weaker than in fission–fusion chimpanzees, but that is an assumption, not a measurement.
+- **Split B is not identifiable.**
+  - Founders and remainers share no kin ties (kin within-share = 1).
+  - Natal group, kinship and grooming all give the same partition. The one exception is ux: a PHG immigrant who stayed in ENK and also groomed on the ENK side.
+  - Grooming among non-kin also follows the line, but that is prior co-membership in PHG, i.e. history. It reads as path dependence, not as evidence against homophily.
+- **Temporal order.** Feder et al. report that eventual outcome predicts grooming better than current co-residence, across all periods. Our tests use only the pre-split period, so the arrow is network → split. Whether the grooming structure itself followed earlier kin structure cannot be tested: the data start in 2013.
+
+Status: done. The case could enter the manuscript as a second fission alongside Ngogo; the manuscript has not been edited.
