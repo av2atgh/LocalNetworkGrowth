@@ -50,7 +50,7 @@ fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig1.pdf')); plt.close(fig)
 # ---------------- Fig 2: not sex or age
 t = pd.read_csv(os.path.join(A, '1_fission/results/ngogo_temporal.csv'))
 t = t[(t.n_lab1 > 0) & (t.n_eval >= 20)]
-fig, ax = plt.subplots(1, 2, figsize=(W, H), gridspec_kw={'width_ratios': [1.35, 1]})
+fig, ax = plt.subplots(1, 3, figsize=(W, H), gridspec_kw={'width_ratios': [1.35, .8, 1]})
 a = ax[0]
 a.axvspan(2015, 2017.4, color='#ececec', zorder=0); a.text(2016.2, .14, 'split', ha='center', fontsize=7)
 a.plot(t.year, t.neighvote_balacc, 'o-', c=BLUE, ms=3, lw=1.3)
@@ -64,7 +64,18 @@ a.axhline(.5, c=DARK, lw=.5, ls=':')
 a.set_ylim(.1, 1.08); a.set_xlim(2002.5, 2017.5); a.set_xticks(range(2003, 2018, 2))
 a.set_xlabel('year'); a.set_ylabel('accuracy predicting later group')
 a.set_title(r'$\bf{a}$   Ngogo chimpanzees: who went where', fontsize=8, loc='left')
-b = ax[1]
+import json
+lk = json.load(open(os.path.join(A, '1_fission/results/laikipia_fission.json')))[0]
+c = ax[1]
+lv = [('grooming', lk['groom_vote_auc']['auc'], BLUE), ('kinship', lk['kin_vote_auc']['auc'], '#d9a441'),
+      ('rank', lk['rank_auc']['auc'], GREY), ('age', lk['age_auc']['auc'], RED)]
+for k, (nm, v, col) in enumerate(lv):
+    c.bar(k, v - .5, bottom=.5, width=.7, color=col)
+c.axhline(.5, c=DARK, lw=.5, ls=':')
+c.set_xticks(range(len(lv))); c.set_xticklabels([v[0] for v in lv], fontsize=6.5, rotation=30, ha='right')
+c.set_ylim(.3, 1.05); c.set_ylabel('accuracy predicting who left (AUC)')
+c.set_title(r'$\bf{b}$   Laikipia baboons', fontsize=8, loc='left')
+b = ax[2]
 vals = {'Arang Dak': [.647, .707, .829], 'Agta': [.56, .57, .78]}
 cats = [('sex and age', RED), ('kinship', '#d9a441'), ('network structure', BLUE)]
 x0 = np.arange(len(vals)); wd = .26
@@ -72,9 +83,9 @@ for k, (nm, c) in enumerate(cats):
     v = [vals[g][k] for g in vals]
     b.bar(x0 + (k - 1) * wd, np.array(v) - .5, bottom=.5, width=wd * .92, color=c, label=nm)
 b.axhline(.5, c=DARK, lw=.5, ls=':')
-b.set_xticks(x0); b.set_xticklabels(list(vals)); b.set_ylim(.45, .9)
+b.set_xticks(x0); b.set_xticklabels(list(vals)); b.set_ylim(.45, 1.0)
 b.set_ylabel('accuracy predicting ties (AUC)'); b.legend(fontsize=7, loc='upper right')
-b.set_title(r'$\bf{b}$   human support networks', fontsize=8, loc='left')
+b.set_title(r'$\bf{c}$   human support networks', fontsize=8, loc='left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig2.pdf')); plt.close(fig)
 
 # ---------------- Fig 3: arrow of time in Chaco
